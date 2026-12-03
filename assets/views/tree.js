@@ -149,7 +149,7 @@
           const grp = svg('g', { 'data-p': x.path })
           const inner = children(x).filter((y) => value(y, size) > 0)
           for (const b of squarify(inner, (y) => value(y, size), a.x + 2, a.y + 18, a.w - 4, a.h - 20)) grp.appendChild(cell(b, size))
-          grp.appendChild(svg('rect', { class: 'grp', x: a.x + 0.5, y: a.y + 0.5, width: Math.max(0, a.w - 1), height: Math.max(0, a.h - 1), rx: 3 }))
+          grp.appendChild(svg('rect', { class: 'grp', x: a.x + 0.5, y: a.y + 0.5, width: Math.max(0, a.w - 1), height: Math.max(0, a.h - 1), rx: 0 }))
           const hit = svg('rect', { x: a.x, y: a.y, width: a.w, height: 18, fill: 'transparent', style: 'cursor:pointer', 'data-p': x.path })
           hit.addEventListener('click', () => openNode(x))
           hover(hit, x)

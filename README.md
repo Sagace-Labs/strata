@@ -84,6 +84,7 @@ reaches only `api.github.com` and Google Fonts.
 
 ## Design
 
-Inter with numbers in JetBrains Mono, titles in Inter Tight, hairlines instead of boxes, a night hero and night plates
-for the figures. The strata run from deep blue (oldest) through sky to amber (newest); documentation density runs from
-night to amber.
+Playfair Display for titles and figures, Geist for interface text, Geist Mono for metadata and code, square corners
+with 6px diagonal registration marks, 1px hairlines on warm archival paper, and deep botanical ink plates for the
+figures. The strata run from deep teal-slate (oldest) through verdigris and sky to ochre (newest); documentation
+density runs from deep ink through sky to ochre.

@@ -8,7 +8,7 @@
   const ctx = canvas.getContext('2d')
   const css = getComputedStyle(document.documentElement)
   const tok = (n) => css.getPropertyValue(n).trim()
-  const MESH = tok('--mesh'), SKY = tok('--sky'), AMBER = tok('--amber')
+  const MESH = tok('--mesh'), SKY = tok('--sky-deep'), OCHRE = tok('--ochre'), CORAL = tok('--coral')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const LAYERS = 34
   const waves = Array.from({ length: LAYERS }, (_, i) => {
@@ -30,10 +30,10 @@
     const fault = W * 0.68 + Math.sin(t * 0.05) * 10
     for (let i = 0; i < LAYERS; i++) {
       const base = top + (bottom - top) * Math.pow(i / (LAYERS - 1), 0.85)
-      const special = i === 9 ? SKY : i === 21 ? AMBER : null
+      const special = i === 9 ? SKY : i === 20 ? OCHRE : i === 27 ? CORAL : null
       ctx.strokeStyle = special || MESH
-      ctx.globalAlpha = special ? 0.55 : 0.07 + 0.12 * (i / LAYERS)
-      ctx.lineWidth = special ? 1.1 : 0.8
+      ctx.globalAlpha = special ? (special === CORAL ? 0.42 : 0.62) : 0.07 + 0.13 * (i / LAYERS)
+      ctx.lineWidth = special ? 1.15 : 0.8
       ctx.beginPath()
       for (let x = -10; x <= W + 10; x += 6) {
         let y = base
