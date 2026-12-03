@@ -21,7 +21,10 @@
       <button type="submit" aria-label="Open"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
     </form>
     <div class="key">
-      <span class="rate" id="rate"></span>
+      <div class="rate-wrap" id="rate-wrap" hidden>
+        <span class="rate" id="rate" tabindex="0" aria-describedby="rate-tip"></span>
+        <div class="rate-tip" id="rate-tip" role="tooltip"></div>
+      </div>
       <button class="keyb" id="key-btn" type="button" aria-expanded="false" aria-controls="key-pop"><i></i>Token</button>
       <form class="key-pop" id="key-pop" hidden>
         <input id="token" type="password" autocomplete="off" spellcheck="false" aria-label="GitHub token" placeholder="github_pat_…">
