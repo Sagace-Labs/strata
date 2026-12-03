@@ -47,10 +47,9 @@
   document.addEventListener('click', (e) => { if (!pop.hidden && !e.target.closest('.key')) closePop() })
   pop.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closePop(); keyBtn.focus() } })
   S.onRate((r) => {
-    const wrap = $('#rate-wrap'), rate = $('#rate'), tip = $('#rate-tip')
+    const rate = $('#rate'), tip = $('#rate-tip')
     const rem = StrataUI.num.format(r.remaining), lim = StrataUI.num.format(r.limit)
     const reset = new Date(r.reset).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    wrap.hidden = false
     rate.textContent = rem + ' / ' + lim
     rate.classList.toggle('low', r.remaining < Math.max(20, r.limit * 0.05))
     const hint = r.limit <= 60
