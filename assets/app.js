@@ -47,10 +47,20 @@
   document.addEventListener('click', (e) => { if (!pop.hidden && !e.target.closest('.key')) closePop() })
   pop.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closePop(); keyBtn.focus() } })
   S.onRate((r) => {
-    const rate = $('#rate')
-    rate.textContent = StrataUI.num.format(r.remaining) + ' / ' + StrataUI.num.format(r.limit)
+    const wrap = $('#rate-wrap'), rate = $('#rate'), tip = $('#rate-tip')
+    const rem = StrataUI.num.format(r.remaining), lim = StrataUI.num.format(r.limit)
+    const reset = new Date(r.reset).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    wrap.hidden = false
+    rate.textContent = rem + ' / ' + lim
     rate.classList.toggle('low', r.remaining < Math.max(20, r.limit * 0.05))
-    rate.title = 'GitHub requests left until ' + new Date(r.reset).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    const hint = r.limit <= 60
+      ? 'Unauthenticated GitHub requests are capped at 60/hr. Add a personal token for 5,000/hr.'
+      : 'Using your GitHub token (' + lim + ' requests/hr).'
+    tip.replaceChildren(
+      el('strong', { text: 'GitHub API quota' }),
+      el('p', { text: rem + ' of ' + lim + ' requests remaining this hour. Resets at ' + reset + '.' }),
+      el('p', { class: 'rate-hint', text: hint })
+    )
   })
 
   // ---------- recent ----------

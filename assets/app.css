@@ -281,13 +281,67 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   background: var(--fg-faint);
 }
 .keyb.on i { background: var(--ochre); }
+.rate-wrap { position: relative; display: inline-flex; align-items: center; }
 .rate {
   font: 500 10.5px/1 var(--font-mono);
   letter-spacing: 0.06em;
   color: var(--fg-faint);
   white-space: nowrap;
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--rule);
+  cursor: help;
+  transition: color 175ms var(--ease), border-color 175ms var(--ease);
 }
-.rate.low { color: var(--coral); }
+.rate-wrap:hover .rate, .rate:focus-visible { color: var(--fg-soft); border-bottom-color: var(--rule-strong); }
+.rate.low { color: var(--coral); border-bottom-color: color-mix(in srgb, var(--coral) 50%, transparent); }
+.rate-tip {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 12px);
+  z-index: 50;
+  width: min(290px, 80vw);
+  padding: 13px 15px;
+  border-radius: var(--corner);
+  border: 1px solid var(--rule-strong);
+  background: var(--ink-deep);
+  color: var(--fg-soft);
+  box-shadow: var(--elevation-overlay);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+}
+.rate-tip::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: calc(-1px - var(--mark) / 2);
+  background-image: linear-gradient(var(--ochre) 0 0), linear-gradient(var(--ochre) 0 0);
+  background-repeat: no-repeat;
+  background-size: var(--mark) var(--mark);
+  background-position: top left, bottom right;
+  pointer-events: none;
+}
+.rate-wrap:hover .rate-tip, .rate-wrap:focus-within .rate-tip { opacity: 1; transform: translateY(0); }
+.rate-tip strong {
+  display: block;
+  font: 500 10.5px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+.rate-tip p {
+  margin-top: 7px;
+  font: 400 12.5px/1.45 var(--font-sans);
+  color: var(--fg-soft);
+}
+.rate-tip .rate-hint {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid var(--rule);
+  font-size: 11.5px;
+  color: var(--fg-faint);
+}
 .key-pop {
   position: absolute;
   right: 0;
@@ -991,7 +1045,7 @@ main { min-height: calc(100svh - var(--bar-h)); }
   .vrow .who, .vhead span:nth-child(3) { display: none; }
 }
 @media (max-width: 640px) {
-  .rate { display: none; }
+  .rate-wrap { display: none; }
   .bar-top .brand span { display: none; }
   .vrow, .vhead { grid-template-columns: minmax(0, 1fr) 70px 70px; }
   .vrow .dt, .vhead span:first-child { display: none; }
